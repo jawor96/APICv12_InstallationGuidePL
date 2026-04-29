@@ -1,5 +1,8 @@
 # Przewodnik instalacji API Connect v12
 
+>[!IMPORTANT]
+>**Repozytorium jest udostępniane w stanie „jak jest” (as‑is), bez żadnej gwarancji, a użytkownik ponosi pełną odpowiedzialność za sposób wykorzystania materiałów, które przedstawiają konkretny, narzucający założenia sposób wdrażania APICv12.**
+
 To repozytorium zawiera zasoby pomocne w instalacji API Connect v12 na klastrze OCP wdrożonym w TechZone.
 
 Aby te zasoby działały, potrzebujesz klastra OCP w TechZone używającego szablonu **OpenShift Cluster (OCP-V) - IBM Cloud**, który jest częścią kolekcji *TechZone Certified Base Images* w sekcji *Base Openshift*. Możesz uzyskać dostęp do kolekcji klikając [tutaj](https://techzone.ibm.com/collection/tech-zone-certified-base-images/journey-base-open-shift).

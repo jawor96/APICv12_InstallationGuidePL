@@ -5,7 +5,7 @@
 Ten pakiet zawiera wszystkie niezbędne pliki i skrypty do instalacji API Connect v12 na klastrze OpenShift.
 
 >[!IMPORTANT]
->**UWAGA: Repozytorium jest udostępniane w stanie „jak jest” (as‑is), bez żadnej gwarancji, a użytkownik ponosi pełną odpowiedzialność za sposób wykorzystania materiałów, które przedstawiają konkretny, narzucający założenia sposób wdrażania APICv12.**
+>**Repozytorium jest udostępniane w stanie „jak jest” (as‑is), bez żadnej gwarancji, a użytkownik ponosi pełną odpowiedzialność za sposób wykorzystania materiałów, które przedstawiają konkretny, narzucający założenia sposób wdrażania APICv12.**
 
 ## Zawartość pakietu
 
@@ -16,8 +16,8 @@ Ten pakiet zawiera wszystkie niezbędne pliki i skrypty do instalacji API Connec
 
 ```
 APICv12_InstallationGuide/
-├── APICv12InstallGuide.md          # Główny przewodnik instalacji
-├── README.md                        # Ten plik
+├── APICv12InstallGuide.md              # Główny przewodnik instalacji
+├── README.md                        
 ├── catalog-sources/
 │   └── CD/
 │       └── 07-api-connect-v12-catalog-source.yaml
@@ -50,7 +50,7 @@ APICv12_InstallationGuide/
 │   ├── 70e-apic-nano-gwy-operator.yaml
 │   └── 87-apicv12-lur-settings.json
 ├── scripts/
-│   ├── 00-cp4i-functions.sh                    # Wspólne funkcje (źródło dla wszystkich skryptów)
+│   ├── 00-cp4i-functions.sh                   # Wspólne funkcje (źródło dla wszystkich skryptów)
 │   ├── 02a-cp4i-ns-key-config.sh              # Konfiguracja przestrzeni nazw i klucza uprawniającego
 │   ├── 00d-cp4i-operators-install.sh          # Instalacja operatora
 │   ├── 00e-cp4i-ckeck-operator-deploy.sh      # Sprawdzanie statusu wdrożenia operatora

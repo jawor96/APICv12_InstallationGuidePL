@@ -20,7 +20,9 @@ APICv12_InstallationGuide/
 ├── README.md                        
 ├── catalog-sources/
 │   └── CD/
-│       └── 07-api-connect-v12-catalog-source.yaml
+│       └── 02-common-services-catalog-source.yaml
+|       └── 05-datapower-catalog-source.yaml
+|       └── 07-api-connect-v12-catalog-source.yaml
 ├── images/
 │   ├── APIC_v12_Topology.png
 │   ├── TZCollectionOCPV4APICv12.png
@@ -33,6 +35,7 @@ APICv12_InstallationGuide/
 │       ├── 43-apic-wm-gwy-instance.yaml
 │       ├── 44-apic-nano-gwy-instance.yaml
 │       ├── 45-apic-cms-dev-portal-instance.yaml
+|       |── 46-apim-analytics-instance.yaml
 │       ├── 47-apic-fed-mgmt-instance.yaml
 │       └── 48-apic-wm-dev-portal-instance.yaml
 ├── resources/
@@ -84,7 +87,8 @@ APICv12_InstallationGuide/
 │   └── 87w-apic-config-info.sh                # Pobieranie informacji o konfiguracji APIC
 ├── subscriptions/
 │   └── CD/
-│       └── 04-api-connect-v12-subscription.yaml
+│       └── 00-common-services-subscription.yaml
+|       └── 04-api-connect-v12-subscription.yaml
 └── templates/
     ├── template-apic-analytics-service.json
     ├── template-apic-api-gateway-service.json

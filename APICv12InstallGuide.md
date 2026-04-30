@@ -21,18 +21,22 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
 
 1. Utwórz przestrzeń nazw z odpowiednim kluczem uprawniającym.
     Jeśli nie masz jeszcze dostępnego klucza, możesz go uzyskać z [Biblioteki oprogramowania kontenerowego](https://myibm.ibm.com/products-services/containerlibrary).
+    
     ```
     scripts/02a-cp4i-ns-key-config.sh -n tools -k <YOUR_ENTITLEMENT_KEY>
     ```
 2. Zainstaluj operator DataPower.
+    
     ```
     scripts/00d-cp4i-operators-install.sh -o datapower
     ```
    Potwierdź, że operator został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
    ```
    scripts/00e-cp4i-ckeck-operator-deploy.sh -o datapower
    ```
    Powinieneś otrzymać odpowiedź taką jak ta:
+   
    ```
    Check CP4I Operators deployment.
    INFO: Operator Short Name is set to datapower
@@ -40,26 +44,32 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
    Succeeded
    ```
 3. Wdróż źródło katalogu APIC.
+   
     ```
     oc apply -f ./catalog-sources/CD/07-api-connect-v12-catalog-source.yaml
     ```
     Potwierdź, że źródło katalogu zostało pomyślnie wdrożone przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
     ```
     echo -n -e "\033[1;33m";oc get catalogsources ibm-apiconnect-catalog -n openshift-marketplace -o jsonpath='{.status.connectionState.lastObservedState}';echo -e "\033[0m"
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+   
     ```
     READY
     ```
 4. Wdróż operator APIC.
+   
     ```
     oc apply -f ./subscriptions/CD/04-api-connect-v12-subscription.yaml
     ```
     Potwierdź, że operator został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
     ```
     scripts/00e-cp4i-ckeck-operator-deploy.sh -o apiconnect
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+   
     ```
     Check CP4I Operators deployment.
     INFO: Operator Short Name is set to datapower
@@ -67,14 +77,17 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Succeeded
     ```
 5. Zainstaluj operator Cert Manager:
+   
    ```
    scripts/00f-cert-manager-operator-install.sh
    ```
    Potwierdź, że subskrypcja została pomyślnie zakończona przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
    ```
    scripts/00e-cp4i-ckeck-operator-deploy.sh -o cert-manager -n cert-manager-operator
    ```
    Powinieneś otrzymać odpowiedź taką jak ta:
+   
    ```
    Check CP4I Operators deployment.
    INFO: Operator Short Name is set to cert-manager
@@ -82,14 +95,17 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
    Succeeded
    ```
 6. Zainstaluj operator Common Services:
+   
    ```
    scripts/00d-cp4i-operators-install.sh -o common-services
    ```
    Potwierdź, że operator został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
    ```
    scripts/00e-cp4i-ckeck-operator-deploy.sh -o common-services
    ```
    Powinieneś otrzymać odpowiedź taką jak ta:
+   
    ```
    Check CP4I Operators deployment.
    INFO: Operator Short Name is set to common-services
@@ -97,19 +113,23 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
    Succeeded
    ```
 7. Wdróż Mail Server:
+   
     ```
     scripts/30a-mailpit-deploy-mail-server.sh
     ```
     Zanotuj informacje podane na końcu skryptu, aby uzyskać dostęp do Mail Server później.
 8. Wdróż podsystem API Manager:
+   
     ```
     scripts/87a-apic-management-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c managementcluster -i management
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+   
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -117,22 +137,27 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Wykonaj konfigurację początkową:
+   
     ```
     scripts/87j-apic-initial-config.sh
     ```
     Utwórz organizację dostawcy (UWAGA - Zastąp wartości własnymi przed uruchomieniem skryptu):
+   
     ```
     scripts/87k-apic-new-porg-lur.sh -u "<user-id>,<user-email>,<user-fname>,<user-lname>"
     ```
 9. Wdróż podsystem Analytics (opcjonalnie):
+   
     ```
     scripts/87g-apic-analytics-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c analyticscluster -i analytics
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+   
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -140,18 +165,22 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Dodaj usługę Analytics do topologii:
+   
     ```
     scripts/87l-apic-analytics-config.sh
     ```
 10. Wdróż podsystem DP API Gateway (opcjonalnie):
+   
     ```
     scripts/87b-apic-dp-api-gw-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c gatewaycluster -i gwv6
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+   
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -159,18 +188,22 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Dodaj usługę DP API Gateway do topologii:
+   
     ```
     scripts/87m-apic-dp-api-gateway-config.sh
     ```
 11. Wdróż podsystem DP Gateway v5 (opcjonalnie):
+   
     ```
     scripts/87c-apic-dp-v5-gw-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c gatewaycluster -i gwv5
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+   
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -178,18 +211,22 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Dodaj usługę DP v5 Gateway do topologii:
+   
     ```
     scripts/87n-apic-dp-v5-gateway-config.sh
     ```
 12. Wdróż podsystem wM API Gateway (opcjonalnie):
+   
     ```
     scripts/87d-apic-wm-gw-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+   
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c wmapigatewaycluster -i wmapigateway
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+   
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -197,39 +234,48 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Dodaj usługę wM API Gateway do topologii:
+    
     ```
     scripts/87o-apic-wm-api-gateway-config.sh
     ```
 13. Wdróż podsystem DP Nano Gateway (opcjonalnie):
     Skonfiguruj certyfikaty dla Key-Value Store:
+    
     ```
     scripts/87z-apic-setup-valkey-certs.sh tools valkey-tls
     ```
     Wdróż instancję Key-Value Store:
+    
     ```
     scripts/87y-apic-valkey-deploy.sh
     ```
     Potwierdź, że instancja została pomyślnie wdrożona przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+    
     ```
     echo -n -e "\033[1;33m";oc get pods valkey-0 --no-headers -n tools;echo -n -e "\033[0m"
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+    
     ```
     valkey-0   1/1   Running   0     34m
     ```
     Wdróż operator DP Nano Gateway:
+    
     ```
     scripts/87x-apic-nano-gw-operator-deploy.sh
     ```
     Wdróż podsystem DP Nano Gateway:
+    
     ```
     scripts/87e-apic-nano-gw-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+    
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c nanogatewaycluster -i ngw
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+    
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -237,18 +283,22 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Dodaj usługę DP Nano Gateway do topologii:
+    
     ```
     scripts/87p-apic-dp-nano-gateway-config.sh
     ```
 14. Wdróż podsystem CMS Developer Portal (opcjonalnie):
+    
     ```
     scripts/87f-apic-cms-dev-portal-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+    
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c portalcluster -i portal
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+    
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -256,18 +306,22 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Dodaj usługę CMS Developer Portal do topologii:
+    
     ```
     scripts/87q-apic-cms-dev-portal-config.sh
     ```
 15. Wdróż podsystem wM Developer Portal (opcjonalnie):
+    
     ```
     scripts/87i-apic-wm-dev-portal-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+    
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c devportalcluster -i wm-devportal
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+    
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -275,18 +329,22 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Dodaj usługę wM Developer Portal do topologii:
+    
     ```
     scripts/87r-apic-wm-dev-portal-config.sh
     ```
 16. Wdróż podsystem Federated API Management (opcjonalnie):
+    
     ```
     scripts/87h-apic-fed-mgmt-inst-deploy.sh
     ```
     Potwierdź, że podsystem został pomyślnie wdrożony przed przejściem do następnego kroku, uruchamiając następujące polecenie:
+    
     ```
     scripts/00g-cp4i-ckeck-instance-deploy.sh -c federatedapimanagementcluster -i fam
     ```
     Powinieneś otrzymać odpowiedź taką jak ta:
+    
     ```
     Check CP4I Capability instance deployment.
     INFO: Base Namespace is set to tools
@@ -294,15 +352,18 @@ Dodatkowo przewodnik pozwala na wdrożenie każdego pojedynczego podsystemu. Mo�
     Running
     ```
     Skonfiguruj Federated API Management w API Manager:
+    
     ```
     scripts/87s-apic-fam-config.sh
     ```
 17. Dodatkowa konfiguracja dla katalogu Sandbox w organizacji dostawcy:
     Dodaj DP API Gateway, wM API Gateway i DP Nano Gateway:
+    
     ```
     scripts/87t-apic-porg-config-gtwys.sh
     ```
     Dodaj wM Dev Portal (opcjonalnie):
+    
     ```
     scripts/87u-apic-porg-config-ptl.sh
     ```

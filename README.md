@@ -98,6 +98,9 @@ APICv12_InstallationGuide/
     ├── template-apic-gtwy-svc-catalog.json
     ├── template-apic-login.json
     ├── template-apic-mail-server.json
+    ├── template-apic-nano-gateway-keystore.json
+    ├── template-apic-nano-gateway-tls-server-profile.json
+    ├── template-apic-ngw-certificate.yaml    
     ├── template-apic-provider-org.json
     ├── template-apic-ptl-svc-catalog.json
     ├── template-apic-user.json
@@ -116,7 +119,7 @@ Przed użyciem tego pakietu instalacyjnego upewnij się, że masz:
 
 ## Użycie
 
-1. Przejdź do katalogu APICv12_InstallationGuide
+1. Przejdź do katalogu APICv12_InstallationGuidePL
 2. Postępuj zgodnie z instrukcjami krok po kroku w `APICv12InstallGuide.md`
 3. Wszystkie skrypty powinny być wykonywane z tego katalogu, aby zapewnić prawidłowe rozwiązywanie ścieżek
 
